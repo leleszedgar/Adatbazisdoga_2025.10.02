@@ -1,0 +1,32 @@
+-- 1.feladat
+SELECT nev FROM diakok WHERE telepules="Barnamalom";
+
+-- 2.feladat
+
+SELECT datum, terem, orasorszam FROM orak
+WHERE targy = "angol"
+ORDER BY datum ASC, orasorszam ASC;
+
+
+-- 3. feladat
+SELECT targy, datum, csoport FROM orak WHERE csoport LIKE '9%' AND targy IN('fizika','matematika');
+
+-- 4. feladat
+
+SELECT telepules, COUNT(*) AS főkszáma FROM diakok GROUP BY telepules ORDER BY főkszáma DESC;
+
+-- 5. feladat
+
+SELECT DISTINCT targy FROM orak ORDER BY targy ASC;
+
+-- 6.feladat
+
+SELECT diak.nev, diak.email, diak.telefon FROM diakok diak JOIN kapcsolo k ON diak.id = k.diakid JOIN orak o ON k.oraid = o.id WHERE o.tanar = "Angol Anna" AND o.datum = "2028.11.10";
+
+-- 7.feladat 
+
+SELECT nev FROM diakok WHERE telepules = (SELECT telepules FROM diakok WHERE nev="Majer Melinda");
+
+-- 8. feladat 
+
+SELECT datum, csoport, targy, ferohely - COUNT(k.id) AS Szabadhely FROM orak ora LEFT JOIN kapcsolo k ON ora.id = k.oraid GROUP BY ora.id HAVING Szabadhely > 0 ORDER BY Szabadhely DESC
